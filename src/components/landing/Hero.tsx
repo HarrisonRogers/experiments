@@ -4,7 +4,7 @@ export function Hero() {
   return (
     <div className="mx-auto max-w-[90rem] px-5 text-ink sm:px-10">
       <header className="flex items-center justify-between py-5">
-        <a href="/" className="font-slab text-lg font-bold">
+        <a href="/tall-pine" className="font-slab text-lg font-bold">
           Tall Pine Freight
         </a>
         <nav className="flex gap-4 sm:gap-6">

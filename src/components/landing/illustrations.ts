@@ -705,3 +705,60 @@ export function drawPlanePortrait(pen: Pen) {
     )
   })
 }
+
+// Thumbnail for the experiments page
+
+export const THUMBNAIL_VIEW = { width: 220, height: 140 }
+
+export function drawThumbnail(pen: Pen) {
+  const road = 108
+  pen.fill(rect(0, 0, 220, 140), PAPER)
+  const sky = rect(0, 8, 220, 60)
+  pen.hatch(sky, sky, {
+    gap: 8,
+    angle: 0,
+    width: 1.1,
+    tone: (x, y) => 0.8 - y / 90 + 0.2 * Math.sin(x / 30 + y),
+  })
+  pen.fill(arc(168, 42, 22, 0, TAU), SPOT)
+  pen.line(arc(167, 41, 22, 0, TAU), 1.8)
+  for (const [x, peak, half] of [
+    [58, 26, 56],
+    [132, 46, 44],
+    [206, 40, 48],
+  ]) {
+    const slope: Array<Pt> = [
+      [x - half, road],
+      [x, peak],
+      [x + half, road],
+    ]
+    pen.fill(slope, PAPER)
+    const shade: Array<Pt> = [slope[0], slope[1], [x - 4, road]]
+    pen.hatch(shade, shade, { gap: 5, angle: 1.15, width: 1.1 })
+    pen.line(slope, 2)
+  }
+  pen.fill(rect(0, road, 220, 140), SPOT)
+  pen.line(
+    [
+      [-4, road],
+      [224, road],
+    ],
+    2.6,
+    { taper: false },
+  )
+  for (const [x, y] of [
+    [14, 120],
+    [74, 129],
+    [120, 118],
+    [176, 127],
+  ]) {
+    pen.line(
+      [
+        [x, y],
+        [x + 28, y],
+      ],
+      1.6,
+    )
+  }
+  smallTruck(pen, 34, road)
+}
