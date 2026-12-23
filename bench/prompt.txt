@@ -1,0 +1,3 @@
+Make a lunar lander game in one HTML file, with no libraries, that I can play with the arrow keys. It plays itself until I press one. Make it look great. Keep it under 15 KB.
+
+Reply with only the HTML. Do not use tools or write any files.

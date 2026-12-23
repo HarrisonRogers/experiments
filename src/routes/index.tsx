@@ -4,12 +4,19 @@ import {
   THUMBNAIL_VIEW,
   drawThumbnail,
 } from '#/components/landing/illustrations'
+import { drawLander } from '#/components/model-bench/thumbnail'
 
 export const Route = createFileRoute('/')({ component: Home })
 
 // Add an entry here for each new experiment. The image can be any element, such
 // as an <img> with a file from the public folder.
 const experiments = [
+  {
+    name: 'Model benchmark',
+    description: 'The same tiny game, built by each new AI model',
+    link: linkOptions({ to: '/benchmark' }),
+    image: <InkCanvas {...THUMBNAIL_VIEW} draw={drawLander} />,
+  },
   {
     name: 'Tall Pine',
     description: 'An ink-drawn truck that turns into a ship, then a plane',
